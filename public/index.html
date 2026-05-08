@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>ZaloChat Clone Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════════════════════ */
+    :root {
+      --zalo-blue: #0068ff;
+      --zalo-blue2: #0052cc;
+      --zalo-light: #e8f3ff;
+      --zalo-bg: #f0f2f5;
+      --zalo-white: #ffffff;
+      --zalo-sidebar: #005ae0;
+      --zalo-hover: rgba(255, 255, 255, 0.1);
+      --zalo-border: #e1e4ea;
+      --zalo-text: #081c36;
+      --zalo-sub: #7589a3;
+      --zalo-msg-me: #e5efff;
+      --zalo-msg-them: #fff;
+      --success: #06c755;
+      /* Màu chấm xanh online */
+      --danger: #db342e;
+      --warn: #f5a623;
+
+      --font: 'Be Vietnam Pro', sans-serif;
+      --sidebar-w: 64px;
+      --conv-w: 340px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: var(--font);
+      background: var(--zalo-bg);
+      overflow: hidden;
+      color: var(--zalo-text)
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c0c7d2;
+      border-radius: 3px
+    }
+
+    /* ═══════════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════════ */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0068ff 0%, #00b4ff 100%);
+      z-index: 999;
+      transition: opacity .4s, transform .4s;
+    }
+
+    #login-screen.hide {
+      opacity: 0;
+      transform: scale(.97);
+      pointer-events: none
+    }
+
+    .login-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px;
+      width: 400px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .15);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      background: var(--zalo-blue);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--zalo-text);
+      margin-bottom: 8px
+    }
+
+    .login-sub {
+      color: var(--zalo-sub);
+      font-size: .9rem;
+      margin-bottom: 30px
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--zalo-border);
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--zalo-text);
+      outline: none;
+      transition: border-color .2s;
+      background: #f8fafc;
+    }
+
+    .login-input:focus {
+      border-color: var(--zalo-blue);
+      background: #fff
+    }
+
+    .login-err {
+      color: var(--danger);
+      font-size: .85rem;
+      min-height: 20px;
+      margin-top: 8px
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--zalo-blue);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .login-btn:hover {
+      background: var(--zalo-blue2)
+    }
+
+    /* ═══════════════════════════════════════════════
+   APP LAYOUT & SIDEBAR
+═══════════════════════════════════════════════ */
+    #app {
+      display: flex;
+      height: 100vh;
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    #app.show {
+      opacity: 1
+    }
+
+    #navbar {
+      width: var(--sidebar-w);
+      background: var(--zalo-sidebar);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      flex-shrink: 0;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .nav-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: .95rem;
+      color: #fff;
+      margin-bottom: 16px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all .2s;
+      position: relative;
+    }
+
+    .nav-btn:hover {
+      background: var(--zalo-hover);
+      color: #fff
+    }
+
+    .nav-btn.active {
+      background: rgba(0, 0, 0, 0.15);
+      color: #fff
+    }
+
+    .nav-btn svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .nav-spacer {
+      flex: 1
+    }
+
+    /* Nav Badge (Thông báo đỏ) */
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 10px;
+      display: none;
+      /* Ẩn mặc định */
+    }
+
+    .nav-badge.show {
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════════
+   LEFT PANEL (TIN NHẮN / DANH BẠ)
+═══════════════════════════════════════════════ */
+    #panel-wrap {
+      width: var(--conv-w);
+      background: var(--zalo-white);
+      border-right: 1px solid var(--zalo-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .panel-header {
+      padding: 20px 16px 10px;
+      border-bottom: 1px solid var(--zalo-border);
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex: 1
+    }
+
+    .panel-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #f0f2f5;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--zalo-text);
+      transition: background .15s;
+    }
+
+    .panel-action-btn:hover {
+      background: #e1e4ea
+    }
+
+    .panel-action-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f2f5;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .search-bar svg {
+      width: 16px;
+      height: 16px;
+      color: var(--zalo-sub);
+      flex-shrink: 0
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: var(--font);
+      font-size: .9rem;
+      width: 100%;
+      color: var(--zalo-text);
+    }
+
+    .panel-content {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background .12s;
+    }
+
+    .list-item:hover {
+      background: #f5f7fa
+    }
+
+    .list-item.active {
+      background: var(--zalo-light)
+    }
+
+    /* Avatar & Chấm xanh (Online Dot) */
+    .item-ava {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .item-ava.group {
+      border-radius: 16px
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 0px;
+      right: 0px;
+      width: 13px;
+      height: 13px;
+      background: var(--success);
+      border: 2px solid #fff;
+      border-radius: 50%;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .item-name {
+      font-size: .95rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .item-sub {
+      font-size: .8rem;
+      color: var(--zalo-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    /* Badge tin nhắn chưa đọc */
+    .item-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .conv-unread {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+
+    .btn-primary {
+      background: var(--zalo-blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--zalo-blue2)
+    }
+
+    .btn-outline {
+      background: #f0f2f5;
+      color: var(--zalo-text);
+    }
+
+    .btn-outline:hover {
+      background: #e1e4ea
+    }
+
+    #view-chat,
+    #view-contacts {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    #view-chat.active,
+    #view-contacts.active {
+      display: flex;
+    }
+
+    .section-label {
+      padding: 16px 16px 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--zalo-text);
+    }
+
+    /* ═══════════════════════════════════════════════
+   MAIN CHAT AREA
+═══════════════════════════════════════════════ */
+    #chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    #chat-header {
+      height: 68px;
+      border-bottom: 1px solid var(--zalo-border);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .chat-header-ava {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .chat-header-ava.group {
+      border-radius: 16px
+    }
+
+    .chat-header-info {
+      flex: 1
+    }
+
+    .chat-header-name {
+      font-size: 1.05rem;
+      font-weight: 600
+    }
+
+    .chat-header-sub {
+      font-size: .8rem;
+      color: var(--zalo-sub)
+    }
+
+    #welcome-state {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--zalo-sub);
+      background: var(--zalo-bg);
+    }
+
+    #welcome-state svg {
+      width: 80px;
+      height: 80px;
+      color: #c0c7d2;
+      margin-bottom: 20px
+    }
+
+    .welcome-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--zalo-text)
+    }
+
+    #chat-header.hidden,
+    #messages-wrap.hidden,
+    #input-wrap.hidden {
+      display: none !important
+    }
+
+    #messages-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--zalo-bg);
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      animation: msgIn .2s ease;
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .msg-row.me {
+      flex-direction: row-reverse
+    }
+
+    .msg-ava {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .msg-row.me .msg-ava {
+      display: none
+    }
+
+    .msg-col {
+      display: flex;
+      flex-direction: column;
+      max-width: 65%;
+      position: relative;
+    }
+
+    .msg-row.me .msg-col {
+      align-items: flex-end
+    }
+
+    .msg-row.them .msg-col {
+      align-items: flex-start
+    }
+
+    .msg-sender {
+      font-size: .75rem;
+      color: var(--zalo-sub);
+      margin-bottom: 4px;
+      padding: 0 10px;
+    }
+
+    .msg-bubble-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .msg-row.me .msg-bubble-wrap {
+      flex-direction: row;
+    }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: .95rem;
+      line-height: 1.5;
+      word-break: break-word;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    }
+
+    .msg-row.me .msg-bubble {
+      background: var(--zalo-msg-me);
+      border-bottom-right-radius: 4px;
+      color: var(--zalo-text);
+    }
+
+    .msg-row.them .msg-bubble {
+      background: var(--zalo-msg-them);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-quote {
+      background: rgba(0, 0, 0, 0.05);
+      border-left: 3px solid var(--zalo-blue);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: .85rem;
+      margin-bottom: 8px;
+      color: var(--zalo-sub);
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .msg-quote-sender {
+      font-weight: 600;
+      color: var(--zalo-text);
+      margin-bottom: 2px
+    }
+
+    .msg-actions {
+      display: flex;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .msg-bubble-wrap:hover .msg-actions {
+      opacity: 1
+    }
+
+    .action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: var(--zalo-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    }
+
+    .action-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .action-btn:hover {
+      color: var(--zalo-blue);
+      background: #f0f2f5
+    }
+
+    .msg-image {
+      max-width: 280px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .msg-video {
+      max-width: 300px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .msg-bubble.media {
+      padding: 4px;
+    }
+
+    .msg-time {
+      font-size: .7rem;
+      color: #9eb0c6;
+      margin-top: 4px;
+      padding: 0 6px;
+    }
+
+    .msg-status {
+      font-size: .68rem;
+      color: #7f93ab;
+      margin-top: 2px;
+      padding: 0 6px;
+      text-align: right;
+    }
+
+    .system-log {
+      align-self: center;
+      font-size: .8rem;
+      color: var(--zalo-sub);
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--zalo-border);
+      border-radius: 999px;
+    }
+
+    /* ── Reply Preview ── */
+    #reply-preview {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--zalo-border);
+      font-size: .85rem;
+      color: var(--zalo-sub);
+    }
+
+    #reply-preview.show {
+      display: flex
+    }
+
+    .reply-bar {
+      width: 3px;
+      height: 30px;
+      background: var(--zalo-blue);
+      border-radius: 2px;
+    }
+
+    .reply-content {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .reply-title {
+      font-weight: 600;
+      color: var(--zalo-text);
+      margin-bottom: 2px
+    }
+
+    .reply-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reply-close {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--zalo-sub);
+      padding: 4px
+    }
+
+    .reply-close:hover {
+      color: var(--danger)
+    }
+
+    /* ── Input Area ── */
+    #input-wrap {
+      background: #fff;
+      border-top: 1px solid var(--zalo-border);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* EMOJI PICKER */
+    #emoji-picker {
+      position: absolute;
+      bottom: 100%;
+      left: 20px;
+      margin-bottom: 10px;
+      background: #fff;
+      border: 1px solid var(--zalo-border);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .15);
+      width: 320px;
+      z-index: 50;
+      display: none;
+      overflow: hidden;
+    }
+
+    #emoji-picker.show {
+      display: block
+    }
+
+    .emoji-cats {
+      display: flex;
+      padding: 8px;
+      gap: 4px;
+      border-bottom: 1px solid var(--zalo-border);
+      overflow-x: auto;
+    }
+
+    .emoji-cat-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .emoji-cat-btn.active,
+    .emoji-cat-btn:hover {
+      background: #f0f2f5
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      padding: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .emoji-btn {
+      font-size: 1.3rem;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: transform .1s;
+    }
+
+    .emoji-btn:hover {
+      background: #f0f2f5;
+      transform: scale(1.2)
+    }
+
+    .input-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 20px 0;
+    }
+
+    .tool-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--zalo-sub);
+      transition: background .15s;
+    }
+
+    .tool-btn:hover {
+      background: #f0f2f5;
+      color: var(--zalo-text)
+    }
+
+    .tool-btn svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .tool-btn.emoji-icon {
+      font-size: 1.1rem;
+      color: initial;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 10px 20px 20px;
+    }
+
+    #msg-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--zalo-text);
+      max-height: 120px;
+      line-height: 1.5;
+      background: transparent;
+      padding-top: 8px;
+    }
+
+    #msg-input::placeholder {
+      color: #aab4c2
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--zalo-blue);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      transition: background .15s;
+    }
+
+    .send-btn:hover {
+      background: var(--zalo-blue2)
+    }
+
+    .send-btn svg {
+      width: 20px;
+      height: 20px
+    }
+
+    /* GROUP MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      width: 400px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .2);
+      transform: scale(.95);
+      transition: transform .2s;
+    }
+
+    .modal-overlay.show .modal-box {
+      transform: scale(1)
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--zalo-border);
+      display: flex;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      flex: 1
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #f0f2f5
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      border: 1px solid var(--zalo-border);
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--zalo-blue)
+    }
+
+    .modal-label {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--zalo-text);
+      margin-bottom: 10px
+    }
+
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 200px;
+      overflow-y: auto
+    }
+
+    .member-check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .12s;
+    }
+
+    .member-check-item:hover {
+      background: #f5f7fa
+    }
+
+    .member-check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--zalo-blue);
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--zalo-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .caro-board {
+      display: grid;
+      grid-template-columns: repeat(15, 24px);
+      grid-template-rows: repeat(15, 24px);
+      gap: 1px;
+      background: #cdd8e6;
+      padding: 8px;
+      border-radius: 10px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .caro-cell {
+      width: 24px;
+      height: 24px;
+      background: #fff;
+      border: none;
+      font-weight: 700;
+      color: #005ae0;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: .85rem;
+    }
+
+    /* FILE PREVIEW & LIGHTBOX */
+    #file-preview {
+      display: none;
+      padding: 10px 20px;
+      background: #fff;
+      border-top: 1px solid var(--zalo-border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #file-preview.show {
+      display: flex
+    }
+
+    .preview-item {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      border: 1px solid var(--zalo-border);
+      flex-shrink: 0;
+    }
+
+    .preview-item img,
+    .preview-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      background: var(--danger);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+    }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      cursor: zoom-out;
+    }
+
+    #lightbox.show {
+      display: flex
+    }
+
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    /* COLORS */
+    .c0 {
+      background: #0068ff
+    }
+
+    .c1 {
+      background: #7c3aed
+    }
+
+    .c2 {
+      background: #059669
+    }
+
+    .c3 {
+      background: #ea580c
+    }
+
+    .c4 {
+      background: #db2777
+    }
+
+    .c5 {
+      background: #0891b2
+    }
+
+    .c6 {
+      background: #d97706
+    }
+
+    .c7 {
+      background: #dc2626
+    }
+
+    .c8 {
+      background: #65a30d
+    }
+
+    .c9 {
+      background: #0d9488
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-logo"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg></div>
+      <div class="login-title">ZaloChat Clone Pro</div>
+      <div class="login-sub">Đăng nhập để kết nối với mọi người</div>
+      <input id="username-input" class="login-input" placeholder="Nhập tên của bạn..." maxlength="25"
+        autocomplete="off" />
+      <input id="password-input" class="login-input" type="password" placeholder="Nhập mật khẩu..." maxlength="50"
+        autocomplete="off" style="margin-top:10px" />
+      <div id="login-err" class="login-err"></div>
+      <button id="join-btn" class="login-btn">Đăng nhập</button>
+      <button id="register-btn" class="login-btn" style="margin-top:10px;background:#f0f2f5;color:#081c36">Đăng ký tài khoản mới</button>
+    </div>
+  </div>
+
+  <div id="app">
+    <div id="navbar">
+      <div class="nav-avatar c0" id="my-nav-avatar">?</div>
+      <div class="nav-btn active" id="nav-chat-btn" title="Tin nhắn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      </div>
+      <div class="nav-btn" id="nav-contact-btn" title="Danh bạ">
+        <div class="nav-badge" id="contact-badge">0</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      </div>
+      <div class="nav-spacer"></div>
+      <div class="nav-btn" id="logout-btn" title="Đăng xuất">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="panel-wrap">
+
+      <div id="view-chat" class="active">
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <span class="panel-title">Tin nhắn</span>
+            <button class="panel-action-btn" id="new-group-btn" title="Tạo nhóm kín">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+            </button>
+          </div>
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input placeholder="Tìm kiếm..." />
+          </div>
+        </div>
+        <div class="panel-content" id="conv-list"></div>
+      </div>
+
+      <div id="view-contacts">
+        <div class="panel-header">
+          <div class="panel-title-row"><span class="panel-title">Danh bạ</span></div>
+        </div>
+        <div class="panel-content">
+          <div class="section-label">Lời mời kết bạn</div>
+          <div id="contact-requests"></div>
+          <div class="section-label">Bạn bè</div>
+          <div id="contact-friends"></div>
+          <div class="section-label">Gợi ý kết bạn (Global)</div>
+          <div id="contact-global"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="chat-area">
+      <div id="chat-header" class="hidden">
+        <div class="chat-header-ava c0" id="hdr-ava">?</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name" id="hdr-name">–</div>
+          <div class="chat-header-sub" id="hdr-sub">Đang trực tuyến</div>
+        </div>
+        <button class="panel-action-btn" id="invite-member-btn" title="Mời bạn vào nhóm" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <line x1="20" y1="8" x2="20" y2="14" />
+            <line x1="23" y1="11" x2="17" y2="11" />
+          </svg>
+        </button>
+        <button class="panel-action-btn" id="video-call-btn" title="Gọi video" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="23 7 16 12 23 17 23 7" />
+            <rect x="1" y="5" width="15" height="14" rx="2" />
+          </svg>
+        </button>
+        <button class="panel-action-btn" id="caro-btn" title="Chơi cờ caro" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+            <line x1="15" y1="3" x2="15" y2="21" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="3" y1="15" x2="21" y2="15" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="welcome-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <div class="welcome-title">Chào mừng đến với ZaloChat Clone Pro</div>
+        <div style="font-size:.9rem; margin-top:8px">Hãy chọn một người bạn hoặc nhóm để bắt đầu.</div>
+      </div>
+
+      <div id="messages-wrap" class="hidden"></div>
+      <div id="file-preview"></div>
+
+      <div id="input-wrap" class="hidden">
+
+        <div id="reply-preview">
+          <div class="reply-bar"></div>
+          <div class="reply-content">
+            <div class="reply-title" id="reply-title">Đang trả lời...</div>
+            <div class="reply-text" id="reply-text">Nội dung</div>
+          </div>
+          <div class="reply-close" id="reply-close">✕</div>
+        </div>
+
+        <div id="emoji-picker">
+          <div class="emoji-cats" id="emoji-cats"></div>
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+
+        <div class="input-tools">
+          <button class="tool-btn emoji-icon" id="emoji-btn" title="Biểu cảm">😊</button>
+          <button class="tool-btn" id="img-btn" title="Gửi ảnh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </button>
+          <button class="tool-btn" id="video-btn" title="Gửi video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7" />
+              <rect x="1" y="5" width="15" height="14" rx="2" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="input-row">
+          <textarea id="msg-input" placeholder="Nhập tin nhắn..." rows="1"></textarea>
+          <button class="send-btn" id="send-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="group-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">Tạo nhóm kín</span>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-label">Tên nhóm</div>
+        <input class="modal-input" id="group-name-input" placeholder="Nhập tên nhóm..." />
+        <div class="modal-label">Chọn bạn bè để mời</div>
+        <div class="member-list" id="member-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm btn-outline" id="modal-cancel">Hủy</button>
+        <button class="btn-sm btn-primary" id="modal-create">Tạo nhóm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="invite-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">Mời thêm bạn vào nhóm</span>
+        <button class="modal-close" id="invite-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="member-list" id="invite-member-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm btn-outline" id="invite-cancel">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="call-modal">
+    <div class="modal-box" style="width:680px;max-width:95vw">
+      <div class="modal-header">
+        <span class="modal-title" id="call-title">Cuộc gọi video</span>
+        <button class="modal-close" id="call-close">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;gap:12px;flex-wrap:wrap">
+        <video id="remote-video" autoplay playsinline style="background:#111;border-radius:8px;flex:1;min-width:280px;min-height:220px"></video>
+        <video id="local-video" autoplay muted playsinline style="background:#333;border-radius:8px;width:220px;height:165px"></video>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm btn-outline" id="call-reject-btn" style="display:none">Từ chối</button>
+        <button class="btn-sm btn-primary" id="call-accept-btn" style="display:none">Nhận cuộc gọi</button>
+        <button class="btn-sm" id="call-end-btn" style="background:#db342e;color:#fff;display:none">Kết thúc</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="caro-modal">
+    <div class="modal-box" style="width:520px;max-width:95vw">
+      <div class="modal-header">
+        <span class="modal-title" id="caro-title">Cờ caro</span>
+        <button class="modal-close" id="caro-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="caro-status" style="font-size:.9rem;color:var(--zalo-sub);margin-bottom:12px;text-align:center"></div>
+        <div id="caro-board" class="caro-board"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm btn-outline" id="caro-leave">Thoát ván</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox"><img id="lightbox-img" src="" /></div>
+
+  <input type="file" id="file-input-img" accept="image/*" style="display:none" multiple>
+  <input type="file" id="file-input-video" accept="video/*" style="display:none">
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    /* ═══════════════════════════════════════════════════════
+       EMOJI DATA
+    ═══════════════════════════════════════════════════════ */
+    const EMOJI_CATS = [
+      { label: 'Mặt', emojis: ['😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃', '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😗', '🥲', '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🤔', '🤐', '🤨', '😐', '😶', '😏', '😒', '🙄', '😬', '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤢', '🤮', '🤧', '🥵', '🥶', '🥴', '😵', '🤯', '🥳', '😎', '🤓', '🧐', '😕', '😟', '🙁', '😮', '😲', '😳', '🥺', '😨', '😰', '😢', '😭', '😱', '😖', '😞', '😓', '😩', '🥱', '😤', '😡', '🤬', '😈', '💀', '💩', '🤡', '👻', '👽', '🤖'] },
+      { label: 'Cử chỉ', emojis: ['👋', '🤚', '🖐', '✋', '🖖', '👌', '🤌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉', '👆', '🖕', '👇', '☝️', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏', '🙌', '👐', '🤲', '🤝', '🙏', '✍️', '💪', '🦵', '🦶', '👂', '👀', '👁', '👅', '👄'] },
+      { label: 'Tim', emojis: ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟', '🔥', '✨', '🌟', '💥', '💯'] }
+    ];
+
+    /* ═══════════════════════════════════════════════════════
+       STATE & DOM
+    ═══════════════════════════════════════════════════════ */
+    const $ = id => document.getElementById(id);
+
+    let socket, myUsername = '', authToken = '';
+    let activeRoom = null;
+    let myFriends = [], myFriendRequests = [], globalUsers = [], myGroups = [];
+    const convMap = {};
+    const avatarColors = {};
+    let colorIdx = 0, pendingFiles = [], replyingToMsg = null, emojiOpen = false;
+    let typingTimeout = null;
+    const roomTypingMap = {};
+    let localStream = null, peerConnection = null, callPeer = '', incomingOffer = null;
+    let caroGame = null;
+
+    // DOM
+    const loginScreen = $('login-screen'), appEl = $('app'), usernameInp = $('username-input'), passwordInp = $('password-input'), joinBtn = $('join-btn'), registerBtn = $('register-btn');
+    const navChatBtn = $('nav-chat-btn'), navContactBtn = $('nav-contact-btn'), contactBadge = $('contact-badge');
+    const logoutBtn = $('logout-btn');
+    const viewChat = $('view-chat'), viewContacts = $('view-contacts'), convList = $('conv-list');
+    const chatHeader = $('chat-header'), welcomeState = $('welcome-state'), messagesWrap = $('messages-wrap'), inputWrap = $('input-wrap');
+    const msgInput = $('msg-input'), sendBtn = $('send-btn');
+    const hdrAva = $('hdr-ava'), hdrName = $('hdr-name'), hdrSub = $('hdr-sub');
+    const replyPreview = $('reply-preview'), replyTitle = $('reply-title'), replyText = $('reply-text'), replyClose = $('reply-close');
+    const emojiPicker = $('emoji-picker'), emojiCats = $('emoji-cats'), emojiGrid = $('emoji-grid');
+    const inviteMemberBtn = $('invite-member-btn'), videoCallBtn = $('video-call-btn'), caroBtn = $('caro-btn');
+    const inviteModal = $('invite-modal'), inviteMemberList = $('invite-member-list');
+    const callModal = $('call-modal'), callTitle = $('call-title'), callAcceptBtn = $('call-accept-btn'), callRejectBtn = $('call-reject-btn'), callEndBtn = $('call-end-btn');
+    const localVideo = $('local-video'), remoteVideo = $('remote-video');
+    const caroModal = $('caro-modal'), caroTitle = $('caro-title'), caroStatus = $('caro-status'), caroBoard = $('caro-board');
+
+    /* ═══════════════════════════════════════════════════════
+       UTILS & BADGE LOGIC
+    ═══════════════════════════════════════════════════════ */
+    function getColor(name) {
+      if (avatarColors[name] === undefined) avatarColors[name] = colorIdx++ % 10;
+      return avatarColors[name];
+    }
+    function initials(n) { return n ? n.slice(0, 2).toUpperCase() : '??' }
+    function dmKey(a, b) { return 'dm__' + [a, b].sort().join('__'); }
+    function groupKey(id) { return 'group__' + id; }
+    function scrollBottom() { messagesWrap.scrollTop = messagesWrap.scrollHeight; }
+    function nowTs() { return Date.now(); }
+
+    function updateNavBadges() {
+      if (myFriendRequests.length > 0) {
+        contactBadge.textContent = myFriendRequests.length;
+        contactBadge.classList.add('show');
+      } else {
+        contactBadge.classList.remove('show');
+      }
+    }
+
+    function getDmStatusLabel(status) {
+      if (!status) return 'Đã gửi';
+      if (status.seenAt) return 'Đã xem';
+      if (status.deliveredAt) return 'Đã nhận';
+      return 'Đã gửi';
+    }
+
+    function updateMsgStatusUI(messageId, status) {
+      const row = messagesWrap.querySelector(`[data-msg-id="${messageId}"]`);
+      if (!row) return;
+      const statusEl = row.querySelector('.msg-status');
+      if (!statusEl) return;
+      statusEl.textContent = getDmStatusLabel(status);
+    }
+
+    function markMsgRecalledUI(messageId) {
+      const row = messagesWrap.querySelector(`[data-msg-id="${messageId}"]`);
+      if (!row) return;
+      const bubble = row.querySelector('.msg-bubble');
+      if (bubble) {
+        bubble.classList.remove('media');
+        bubble.innerHTML = '<i>Tin nhắn đã được thu hồi</i>';
+      }
+    }
+
+    function logout() {
+      if (socket) socket.disconnect();
+      authToken = '';
+      myUsername = '';
+      localStorage.removeItem('zalo_token');
+      localStorage.removeItem('zalo_username');
+      location.reload();
+    }
+
+    function renderCaroBoard() {
+      if (!caroGame) return;
+      caroBoard.innerHTML = '';
+      for (let y = 0; y < 15; y += 1) {
+        for (let x = 0; x < 15; x += 1) {
+          const btn = document.createElement('button');
+          btn.className = 'caro-cell';
+          btn.textContent = caroGame.board?.[y]?.[x] || '';
+          btn.onclick = () => {
+            if (!caroGame || caroGame.winner || caroGame.turn !== myUsername) return;
+            socket.emit('caro_move', { gameId: caroGame.id, x, y });
+          };
+          caroBoard.appendChild(btn);
+        }
+      }
+      if (caroGame.winner) {
+        caroStatus.textContent = caroGame.winner === myUsername ? 'Bạn thắng!' : `${caroGame.winner} thắng!`;
+      } else {
+        caroStatus.textContent = caroGame.turn === myUsername ? 'Đến lượt bạn' : `Đến lượt ${caroGame.turn}`;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       EMOJI PICKER
+    ═══════════════════════════════════════════════════════ */
+    function buildEmojiPicker() {
+      emojiCats.innerHTML = '';
+      EMOJI_CATS.forEach((cat, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'emoji-cat-btn' + (i === 0 ? ' active' : '');
+        btn.textContent = cat.label;
+        btn.onclick = () => {
+          document.querySelectorAll('.emoji-cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderEmojiGrid(i);
+        };
+        emojiCats.appendChild(btn);
+      });
+      renderEmojiGrid(0);
+    }
+
+    function renderEmojiGrid(idx) {
+      emojiGrid.innerHTML = '';
+      EMOJI_CATS[idx].emojis.forEach(em => {
+        const btn = document.createElement('button'); btn.className = 'emoji-btn'; btn.textContent = em;
+        btn.onclick = () => { msgInput.value += em; msgInput.focus(); };
+        emojiGrid.appendChild(btn);
+      });
+    }
+
+    $('emoji-btn').onclick = (e) => {
+      e.stopPropagation(); emojiOpen = !emojiOpen;
+      emojiPicker.classList.toggle('show', emojiOpen);
+    };
+    document.addEventListener('click', () => { emojiOpen = false; emojiPicker.classList.remove('show'); });
+    emojiPicker.addEventListener('click', e => e.stopPropagation());
+
+    /* ═══════════════════════════════════════════════════════
+       VIEW SWITCHER
+    ═══════════════════════════════════════════════════════ */
+    navChatBtn.onclick = () => {
+      navContactBtn.classList.remove('active'); navChatBtn.classList.add('active');
+      viewContacts.classList.remove('active'); viewChat.classList.add('active');
+    };
+    navContactBtn.onclick = () => {
+      navChatBtn.classList.remove('active'); navContactBtn.classList.add('active');
+      viewChat.classList.remove('active'); viewContacts.classList.add('active');
+      renderContacts();
+    };
+    logoutBtn.onclick = logout;
+
+    /* ═══════════════════════════════════════════════════════
+       SOCKET LOGIC
+    ═══════════════════════════════════════════════════════ */
+    async function authRequest(mode) {
+      const username = usernameInp.value.trim();
+      const password = passwordInp.value.trim();
+      if (!username || !password) {
+        $('login-err').textContent = 'Vui lòng nhập tài khoản và mật khẩu.';
+        return null;
+      }
+      const endpoint = mode === 'register' ? '/auth/register' : '/auth/login';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const raw = await res.text();
+      let data = null;
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        throw new Error('Server chưa cập nhật API đăng ký/đăng nhập. Hãy restart Node server.');
+      }
+      if (!res.ok) {
+        throw new Error(data?.error || 'Yêu cầu đăng nhập/đăng ký thất bại.');
+      }
+      return data;
+    }
+
+    function attachSocketEvents() {
+      socket.on('connect', () => socket.emit('join', { username: myUsername, token: authToken }));
+
+      socket.on('join_success', (data) => {
+        myUsername = data.username;
+        myFriends = data.friends;
+        myFriendRequests = data.friendRequests;
+        globalUsers = data.globalUsers;
+        myGroups = data.groups;
+
+        $('my-nav-avatar').className = `nav-avatar c${getColor(myUsername)}`;
+        $('my-nav-avatar').textContent = initials(myUsername);
+
+        loginScreen.classList.add('hide'); appEl.classList.add('show');
+        buildEmojiPicker();
+        updateNavBadges();
+
+        myGroups.forEach(g => { updateConv(groupKey(g.id), { name: g.name, isGroup: true, groupId: g.id, lastMsg: 'Nhóm mới tạo', updatedAt: nowTs() }); });
+        renderConvList(); renderContacts();
+      });
+
+      socket.on('join_error', msg => {
+        $('login-err').textContent = msg; joinBtn.disabled = false; joinBtn.textContent = 'Đăng nhập'; socket.disconnect();
+      });
+
+      socket.on('global_user_joined', u => {
+        if (!globalUsers.includes(u)) globalUsers.push(u);
+        renderContacts(); renderConvList(); // Render lại để hiện chấm xanh
+      });
+
+      socket.on('global_user_left', u => {
+        globalUsers = globalUsers.filter(x => x !== u);
+        renderContacts(); renderConvList(); // Cập nhật chấm xanh
+        if (activeRoom && activeRoom.type === 'dm' && activeRoom.id === u) hdrSub.textContent = 'Ngoại tuyến';
+      });
+
+      socket.on('global_users_snapshot', users => {
+        globalUsers = users;
+        renderContacts();
+        renderConvList();
+      });
+
+      socket.on('receive_friend_request', u => {
+        if (!myFriendRequests.includes(u)) myFriendRequests.push(u);
+        updateNavBadges(); renderContacts();
+      });
+
+      socket.on('friend_added', u => {
+        if (!myFriends.includes(u)) myFriends.push(u);
+        myFriendRequests = myFriendRequests.filter(x => x !== u);
+        updateNavBadges(); renderContacts();
+        updateConv(dmKey(myUsername, u), { name: u, isGroup: false, lastMsg: 'Đã kết bạn, hãy vẫy tay chào!' });
+      });
+
+      socket.on('receive_message', msg => {
+        const peer = msg.sender === myUsername ? msg.receiver : msg.sender;
+        const key = dmKey(msg.sender, msg.receiver);
+        const preview = msg.file ? '[Tệp đính kèm]' : msg.message;
+        const isActive = activeRoom?.type === 'dm' && activeRoom.id === peer;
+
+        updateConv(key, {
+          name: peer, isGroup: false,
+          lastMsg: (msg.sender === myUsername ? 'Bạn: ' : '') + preview,
+          unread: (!isActive && msg.sender !== myUsername) ? 1 : 0,
+          updatedAt: new Date(msg.time).getTime()
+        });
+
+        if (isActive) appendMsg(msg);
+        if (isActive && msg.sender !== myUsername) {
+          socket.emit('mark_dm_seen', { peer: msg.sender });
+        }
+      });
+
+      socket.on('receive_group_message', msg => {
+        const key = groupKey(msg.groupId);
+        const g = myGroups.find(x => x.id === msg.groupId);
+        const gname = g ? g.name : 'Nhóm';
+        const preview = msg.type === 'system' ? msg.message : (msg.file ? '[Tệp]' : msg.message);
+        const isActive = activeRoom?.type === 'group' && activeRoom.id === msg.groupId;
+
+        updateConv(key, {
+          name: gname, isGroup: true, groupId: msg.groupId,
+          lastMsg: msg.type === 'system' ? preview : `${msg.sender}: ${preview}`,
+          unread: (!isActive && msg.sender !== myUsername) ? 1 : 0,
+          updatedAt: new Date(msg.time).getTime()
+        });
+
+        if (isActive) appendMsg(msg);
+      });
+
+      socket.on('group_created', ({ group, groups }) => {
+        myGroups = groups;
+        updateConv(groupKey(group.id), { name: group.name, isGroup: true, groupId: group.id, lastMsg: 'Bạn đã được thêm vào nhóm', unread: 1, updatedAt: nowTs() });
+      });
+
+      socket.on('typing_dm', ({ sender, isTyping }) => {
+        const key = dmKey(myUsername, sender);
+        roomTypingMap[key] = isTyping ? sender : '';
+        renderConvList();
+        if (activeRoom?.type === 'dm' && activeRoom.id === sender) {
+          hdrSub.textContent = isTyping ? `${sender} đang nhập...` : (globalUsers.includes(sender) ? 'Đang trực tuyến' : 'Ngoại tuyến');
+        }
+      });
+
+      socket.on('typing_group', ({ groupId, sender, isTyping }) => {
+        const key = groupKey(groupId);
+        roomTypingMap[key] = isTyping ? sender : '';
+        renderConvList();
+        if (activeRoom?.type === 'group' && activeRoom.id === groupId) {
+          const g = myGroups.find(x => x.id === groupId);
+          hdrSub.textContent = isTyping ? `${sender} đang nhập...` : `${g?.members?.length || 0} thành viên`;
+        }
+      });
+
+      socket.on('call_offer', ({ from, offer }) => {
+        callPeer = from;
+        incomingOffer = offer;
+        callTitle.textContent = `Cuộc gọi đến từ ${from}`;
+        callModal.classList.add('show');
+        callAcceptBtn.style.display = 'inline-block';
+        callRejectBtn.style.display = 'inline-block';
+        callEndBtn.style.display = 'none';
+      });
+
+      socket.on('call_answer', async ({ answer }) => {
+        if (peerConnection) await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+      });
+
+      socket.on('call_ice', async ({ candidate }) => {
+        if (peerConnection && candidate) {
+          try { await peerConnection.addIceCandidate(new RTCIceCandidate(candidate)); } catch { }
+        }
+      });
+
+      socket.on('call_end', () => {
+        teardownCall();
+      });
+
+      socket.on('call_reject', ({ from }) => {
+        alert(`${from} đã từ chối cuộc gọi.`);
+        teardownCall();
+      });
+
+      socket.on('call_unavailable', ({ to }) => {
+        alert(`${to} đang ngoại tuyến hoặc không khả dụng.`);
+        teardownCall();
+      });
+
+      socket.on('caro_invite', ({ from }) => {
+        if (confirm(`${from} mời bạn chơi cờ caro. Đồng ý?`)) {
+          socket.emit('caro_accept', { withUser: from });
+        }
+      });
+
+      socket.on('caro_start', ({ gameId, yourSymbol, turn, opponent }) => {
+        caroGame = {
+          id: gameId,
+          yourSymbol,
+          turn,
+          opponent,
+          board: Array(15).fill(null).map(() => Array(15).fill('')),
+          winner: ''
+        };
+        caroTitle.textContent = `Cờ caro với ${opponent}`;
+        caroModal.classList.add('show');
+        renderCaroBoard();
+      });
+
+      socket.on('caro_state', ({ gameId, board, turn, winner }) => {
+        if (!caroGame || caroGame.id !== gameId) return;
+        caroGame.board = board;
+        caroGame.turn = turn;
+        caroGame.winner = winner;
+        renderCaroBoard();
+      });
+
+      socket.on('caro_end', ({ gameId, winner }) => {
+        if (!caroGame || caroGame.id !== gameId) return;
+        caroGame.winner = winner;
+        renderCaroBoard();
+      });
+
+      socket.on('message_status_update', ({ messageId, status }) => {
+        updateMsgStatusUI(messageId, status);
+      });
+
+      socket.on('message_recalled', ({ messageId }) => {
+        markMsgRecalledUI(messageId);
+      });
+
+      socket.on('group_message_recalled', ({ groupId, messageId }) => {
+        if (activeRoom?.type === 'group' && activeRoom.id === groupId) {
+          markMsgRecalledUI(messageId);
+        }
+      });
+
+      socket.on('chat_history', ({ messages: msgs }) => { messagesWrap.innerHTML = ''; msgs.forEach(appendMsg); scrollBottom(); });
+      socket.on('group_history', ({ messages: msgs }) => { messagesWrap.innerHTML = ''; msgs.forEach(appendMsg); scrollBottom(); });
+    }
+
+    async function doLogin() {
+      joinBtn.disabled = true; joinBtn.textContent = 'Đang đăng nhập...';
+      $('login-err').textContent = '';
+      try {
+        const result = await authRequest('login');
+        if (!result?.ok) throw new Error(result?.error || 'Đăng nhập thất bại.');
+        myUsername = result.username;
+        authToken = result.token;
+        localStorage.setItem('zalo_username', myUsername);
+        localStorage.setItem('zalo_token', authToken);
+        socket = io();
+        attachSocketEvents();
+      } catch (err) {
+        $('login-err').textContent = err.message;
+        joinBtn.disabled = false; joinBtn.textContent = 'Đăng nhập';
+      }
+    }
+
+    async function doRegister() {
+      registerBtn.disabled = true; registerBtn.textContent = 'Đang tạo tài khoản...';
+      $('login-err').textContent = '';
+      try {
+        const result = await authRequest('register');
+        if (!result?.ok) throw new Error(result?.error || 'Đăng ký thất bại.');
+        $('login-err').style.color = '#06c755';
+        $('login-err').textContent = 'Đăng ký thành công, hãy đăng nhập.';
+        setTimeout(() => { $('login-err').style.color = ''; }, 1200);
+      } catch (err) {
+        $('login-err').textContent = err.message;
+      } finally {
+        registerBtn.disabled = false; registerBtn.textContent = 'Đăng ký tài khoản mới';
+      }
+    }
+
+    joinBtn.onclick = doLogin;
+    registerBtn.onclick = doRegister;
+    [usernameInp, passwordInp].forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') doLogin(); });
+    const savedUsername = localStorage.getItem('zalo_username');
+    const savedToken = localStorage.getItem('zalo_token');
+    if (savedUsername && savedToken) {
+      myUsername = savedUsername;
+      authToken = savedToken;
+      usernameInp.value = savedUsername;
+      socket = io();
+      attachSocketEvents();
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       CONTACTS RENDER
+    ═══════════════════════════════════════════════════════ */
+    function renderContacts() {
+      const reqEl = $('contact-requests'); reqEl.innerHTML = '';
+      myFriendRequests.forEach(u => {
+        const div = document.createElement('div'); div.className = 'list-item';
+        div.innerHTML = `
+      <div class="item-ava c${getColor(u)}">${initials(u)}</div>
+      <div class="item-info"><div class="item-name">${u}</div></div>
+      <button class="btn-sm btn-primary" onclick="acceptReq('${u}')">Chấp nhận</button>
+    `;
+        reqEl.appendChild(div);
+      });
+      if (!myFriendRequests.length) reqEl.innerHTML = '<div style="padding:0 16px;font-size:.85rem;color:var(--zalo-sub)">Không có lời mời nào</div>';
+
+      const frEl = $('contact-friends'); frEl.innerHTML = '';
+      myFriends.forEach(u => {
+        const isOnline = globalUsers.includes(u);
+        const div = document.createElement('div'); div.className = 'list-item';
+        div.innerHTML = `
+      <div class="item-ava c${getColor(u)}">${initials(u)}${isOnline ? '<div class="online-dot"></div>' : ''}</div>
+      <div class="item-info"><div class="item-name">${u}</div></div>
+      <button class="btn-sm btn-outline" onclick="openChat('${u}', false)">Nhắn tin</button>
+    `;
+        frEl.appendChild(div);
+      });
+
+      const glEl = $('contact-global'); glEl.innerHTML = '';
+      globalUsers.filter(u => u !== myUsername && !myFriends.includes(u)).forEach(u => {
+        const div = document.createElement('div'); div.className = 'list-item';
+        div.innerHTML = `
+      <div class="item-ava c${getColor(u)}">${initials(u)}<div class="online-dot"></div></div>
+      <div class="item-info"><div class="item-name">${u}</div></div>
+      <button class="btn-sm btn-outline" onclick="sendReq('${u}', this)">Kết bạn</button>
+    `;
+        glEl.appendChild(div);
+      });
+    }
+
+    window.acceptReq = (u) => socket.emit('accept_friend_request', u);
+    window.sendReq = (u, btn) => { socket.emit('send_friend_request', u); btn.textContent = 'Đã gửi'; btn.disabled = true; };
+
+    /* ═══════════════════════════════════════════════════════
+       CONVERSATIONS LIST & OPEN CHAT
+    ═══════════════════════════════════════════════════════ */
+    function updateConv(key, data) {
+      if (!convMap[key]) convMap[key] = { unread: 0, updatedAt: nowTs() };
+      const currentUnread = convMap[key].unread || 0;
+      convMap[key] = { ...convMap[key], ...data };
+      if (data.unread) convMap[key].unread = currentUnread + data.unread;
+      if (!convMap[key].updatedAt) convMap[key].updatedAt = nowTs();
+      renderConvList();
+    }
+
+    function clearUnread(key) {
+      if (convMap[key]) convMap[key].unread = 0;
+      renderConvList();
+    }
+
+    function renderConvList() {
+      convList.innerHTML = '';
+      Object.entries(convMap).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0)).forEach(([key, v]) => {
+        // Chỉ hiển thị chấm xanh nếu là chat cá nhân và người đó đang online
+        const isOnline = !v.isGroup && globalUsers.includes(v.name);
+        const typingText = roomTypingMap[key] ? `${roomTypingMap[key]} đang nhập...` : '';
+
+        const el = document.createElement('div');
+        el.className = 'list-item';
+        el.innerHTML = `
+      <div class="item-ava ${v.isGroup ? 'group' : ''} c${getColor(v.name)}">
+        ${v.isGroup ? '👥' : initials(v.name)}
+        ${isOnline ? '<div class="online-dot"></div>' : ''}
+      </div>
+      <div class="item-info">
+        <div class="item-name">${v.name}</div>
+        <div class="item-sub">${typingText || v.lastMsg || ''}</div>
+      </div>
+      <div class="item-meta">
+        ${v.unread ? `<div class="conv-unread">${v.unread}</div>` : ''}
+      </div>
+    `;
+        el.onclick = () => openChat(v.name, v.isGroup, key);
+        convList.appendChild(el);
+      });
+    }
+
+    window.openChat = (name, isGroup, forceKey) => {
+      const key = forceKey || dmKey(myUsername, name);
+      clearUnread(key);
+
+      navContactBtn.classList.remove('active'); navChatBtn.classList.add('active');
+      viewContacts.classList.remove('active'); viewChat.classList.add('active');
+
+      welcomeState.style.display = 'none';
+      chatHeader.classList.remove('hidden'); messagesWrap.classList.remove('hidden'); inputWrap.classList.remove('hidden');
+
+      hdrAva.className = `chat-header-ava ${isGroup ? 'group' : ''} c${getColor(name)}`;
+      hdrAva.innerHTML = `${isGroup ? '👥' : initials(name)} ${!isGroup && globalUsers.includes(name) ? '<div class="online-dot"></div>' : ''}`;
+      hdrName.textContent = name;
+
+      if (isGroup) {
+        const groupId = convMap[key]?.groupId;
+        const g = myGroups.find(x => x.id === groupId);
+        if (!g) return;
+        activeRoom = { type: 'group', id: g.id, name };
+        inviteMemberBtn.style.display = 'inline-flex';
+        videoCallBtn.style.display = 'none';
+        caroBtn.style.display = 'none';
+        hdrSub.textContent = roomTypingMap[key] ? `${roomTypingMap[key]} đang nhập...` : `${g.members.length} thành viên`;
+        socket.emit('get_group_history', { groupId: g.id });
+      } else {
+        activeRoom = { type: 'dm', id: name, name };
+        inviteMemberBtn.style.display = 'none';
+        videoCallBtn.style.display = 'inline-flex';
+        caroBtn.style.display = 'inline-flex';
+        hdrSub.textContent = roomTypingMap[key] ? `${roomTypingMap[key]} đang nhập...` : (globalUsers.includes(name) ? 'Đang trực tuyến' : 'Ngoại tuyến');
+        socket.emit('get_dm_history', { with: name });
+      }
+
+      cancelReply();
+    };
+
+    /* ═══════════════════════════════════════════════════════
+       MESSAGES RENDER & REPLY FEATURE
+    ═══════════════════════════════════════════════════════ */
+    function appendMsg(msg) {
+      if (msg.type === 'system' || msg.type === 'call_log') {
+        const div = document.createElement('div');
+        div.className = 'system-log';
+        div.textContent = msg.message;
+        messagesWrap.appendChild(div); return;
+      }
+
+      const isMine = msg.sender === myUsername;
+      const row = document.createElement('div'); row.className = `msg-row ${isMine ? 'me' : 'them'}`;
+      row.dataset.msgId = msg.id;
+
+      if (!isMine) {
+        const ava = document.createElement('div'); ava.className = `msg-ava c${getColor(msg.sender)}`; ava.textContent = initials(msg.sender);
+        row.appendChild(ava);
+      }
+
+      const col = document.createElement('div'); col.className = 'msg-col';
+      if (!isMine && activeRoom?.type === 'group') {
+        const senderName = document.createElement('div'); senderName.className = 'msg-sender'; senderName.textContent = msg.sender;
+        col.appendChild(senderName);
+      }
+
+      const wrap = document.createElement('div'); wrap.className = 'msg-bubble-wrap';
+
+      const actions = document.createElement('div'); actions.className = 'msg-actions';
+      const repBtn = document.createElement('button'); repBtn.className = 'action-btn'; repBtn.title = 'Trả lời';
+      repBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`;
+      repBtn.onclick = () => startReply(msg);
+      actions.appendChild(repBtn);
+      if (isMine && !msg.recalled && msg.type !== 'call_log') {
+        const recallBtn = document.createElement('button'); recallBtn.className = 'action-btn'; recallBtn.title = 'Thu hồi';
+        recallBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`;
+        recallBtn.onclick = () => {
+          if (!activeRoom) return;
+          if (activeRoom.type === 'dm') socket.emit('recall_dm_message', { peer: activeRoom.id, messageId: msg.id });
+          if (activeRoom.type === 'group') socket.emit('recall_group_message', { groupId: activeRoom.id, messageId: msg.id });
+        };
+        actions.appendChild(recallBtn);
+      }
+      if (isMine) wrap.appendChild(actions);
+
+      const bubble = document.createElement('div'); bubble.className = 'msg-bubble';
+
+      if (msg.replyTo) {
+        const quote = document.createElement('div'); quote.className = 'msg-quote';
+        quote.innerHTML = `<div class="msg-quote-sender">${msg.replyTo.sender}</div><div>${msg.replyTo.text}</div>`;
+        bubble.appendChild(quote);
+      }
+
+      if (msg.recalled) {
+        const txt = document.createElement('i'); txt.textContent = 'Tin nhắn đã được thu hồi'; bubble.appendChild(txt);
+      } else if (msg.file) {
+        bubble.classList.add('media');
+        if (msg.file.type === 'image') {
+          const img = document.createElement('img'); img.className = 'msg-image'; img.src = msg.file.url;
+          img.onclick = () => { $('lightbox-img').src = msg.file.url; $('lightbox').classList.add('show'); };
+          bubble.appendChild(img);
+        } else {
+          const vid = document.createElement('video'); vid.className = 'msg-video'; vid.src = msg.file.url; vid.controls = true;
+          bubble.appendChild(vid);
+        }
+        if (msg.message) {
+          const t = document.createElement('div'); t.style.padding = '8px 10px 4px'; t.textContent = msg.message; bubble.appendChild(t);
+        }
+      } else {
+        const txt = document.createElement('div'); txt.textContent = msg.message; bubble.appendChild(txt);
+      }
+
+      wrap.appendChild(bubble);
+      if (!isMine) wrap.appendChild(actions);
+
+      const time = document.createElement('div'); time.className = 'msg-time';
+      const d = new Date(msg.time); time.textContent = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+
+      col.appendChild(wrap); col.appendChild(time);
+      if (isMine && activeRoom?.type === 'dm' && msg.type === 'dm') {
+        const status = document.createElement('div');
+        status.className = 'msg-status';
+        status.textContent = getDmStatusLabel(msg.status);
+        col.appendChild(status);
+      }
+      row.appendChild(col); messagesWrap.appendChild(row);
+      scrollBottom();
+    }
+
+    function startReply(msg) {
+      replyingToMsg = { id: msg.id, sender: msg.sender === myUsername ? 'Chính mình' : msg.sender, text: msg.file ? '[Tệp đính kèm]' : msg.message };
+      replyTitle.textContent = `Trả lời ${replyingToMsg.sender}`; replyText.textContent = replyingToMsg.text;
+      replyPreview.classList.add('show'); msgInput.focus();
+    }
+    function cancelReply() { replyingToMsg = null; replyPreview.classList.remove('show'); }
+    replyClose.onclick = cancelReply;
+
+    /* ═══════════════════════════════════════════════════════
+       SEND MESSAGE
+    ═══════════════════════════════════════════════════════ */
+    async function doSend() {
+      if (!activeRoom) return;
+      const text = msgInput.value.trim(); const files = [...pendingFiles];
+      if (!text && !files.length) return;
+      if (typingTimeout) clearTimeout(typingTimeout);
+      if (activeRoom.type === 'dm') socket.emit('typing_dm', { receiver: activeRoom.id, isTyping: false });
+      if (activeRoom.type === 'group') socket.emit('typing_group', { groupId: activeRoom.id, isTyping: false });
+
+      msgInput.value = ''; msgInput.style.height = 'auto'; pendingFiles = []; $('file-preview').innerHTML = ''; $('file-preview').classList.remove('show');
+      const currentReply = replyingToMsg; cancelReply();
+
+      if (files.length) {
+        for (const f of files) {
+          const fd = new FormData(); fd.append('file', f);
+          const res = await fetch('/upload', { method: 'POST', body: fd });
+          const fileData = await res.json();
+          emitMsg(text && files.indexOf(f) === files.length - 1 ? text : '', fileData, currentReply);
+        }
+      } else { emitMsg(text, null, currentReply); }
+    }
+
+    function emitMsg(text, file, replyObj) {
+      const payload = { message: text, file, replyTo: replyObj };
+      if (activeRoom.type === 'dm') socket.emit('private_message', { receiver: activeRoom.id, ...payload });
+      else socket.emit('group_message', { groupId: activeRoom.id, ...payload });
+    }
+
+    sendBtn.onclick = doSend;
+    msgInput.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); } };
+    msgInput.oninput = () => {
+      msgInput.style.height = 'auto';
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 100) + 'px';
+      if (!activeRoom || !socket) return;
+      if (activeRoom.type === 'dm') socket.emit('typing_dm', { receiver: activeRoom.id, isTyping: true });
+      if (activeRoom.type === 'group') socket.emit('typing_group', { groupId: activeRoom.id, isTyping: true });
+      if (typingTimeout) clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        if (!activeRoom || !socket) return;
+        if (activeRoom.type === 'dm') socket.emit('typing_dm', { receiver: activeRoom.id, isTyping: false });
+        if (activeRoom.type === 'group') socket.emit('typing_group', { groupId: activeRoom.id, isTyping: false });
+      }, 1200);
+    };
+
+    /* ═══════════════════════════════════════════════════════
+       CREATE GROUP (Chỉ chọn bạn bè)
+    ═══════════════════════════════════════════════════════ */
+    $('new-group-btn').onclick = () => {
+      $('group-name-input').value = ''; const list = $('member-list'); list.innerHTML = '';
+      myFriends.forEach(u => {
+        const lbl = document.createElement('label'); lbl.className = 'member-check-item';
+        lbl.innerHTML = `<input type="checkbox" value="${u}"/><div class="item-ava c${getColor(u)}" style="width:36px;height:36px;font-size:.8rem">${initials(u)}</div><span>${u}</span>`;
+        list.appendChild(lbl);
+      });
+      if (!myFriends.length) list.innerHTML = '<div style="font-size:.85rem;color:var(--zalo-sub)">Bạn chưa có bạn bè nào để mời.</div>';
+      $('group-modal').classList.add('show');
+    };
+    $('modal-close').onclick = $('modal-cancel').onclick = () => $('group-modal').classList.remove('show');
+
+    $('modal-create').onclick = () => {
+      const name = $('group-name-input').value.trim();
+      const checked = [...$('member-list').querySelectorAll('input:checked')].map(i => i.value);
+      if (!name || !checked.length) return alert('Vui lòng nhập tên nhóm và chọn ít nhất 1 thành viên');
+      socket.emit('create_group', { name, members: checked });
+      $('group-modal').classList.remove('show');
+    };
+
+    inviteMemberBtn.onclick = () => {
+      if (!activeRoom || activeRoom.type !== 'group') return;
+      const g = myGroups.find(x => x.id === activeRoom.id);
+      if (!g) return;
+      inviteMemberList.innerHTML = '';
+      const canInvite = myFriends.filter(u => !g.members.includes(u));
+      if (!canInvite.length) {
+        inviteMemberList.innerHTML = '<div style="font-size:.85rem;color:var(--zalo-sub)">Không còn bạn nào để mời.</div>';
+      } else {
+        canInvite.forEach(u => {
+          const div = document.createElement('div');
+          div.className = 'list-item';
+          div.innerHTML = `
+            <div class="item-ava c${getColor(u)}">${initials(u)}</div>
+            <div class="item-info"><div class="item-name">${u}</div></div>
+            <button class="btn-sm btn-primary">Mời</button>
+          `;
+          div.querySelector('button').onclick = (e) => {
+            e.stopPropagation();
+            socket.emit('invite_to_group', { groupId: g.id, username: u });
+            div.remove();
+          };
+          inviteMemberList.appendChild(div);
+        });
+      }
+      inviteModal.classList.add('show');
+    };
+    $('invite-close').onclick = $('invite-cancel').onclick = () => inviteModal.classList.remove('show');
+
+    async function startLocalMedia() {
+      if (localStream) return localStream;
+      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      localVideo.srcObject = localStream;
+      return localStream;
+    }
+
+    async function createPeer(targetUser) {
+      const stream = await startLocalMedia();
+      peerConnection = new RTCPeerConnection({
+        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+      });
+      stream.getTracks().forEach(track => peerConnection.addTrack(track, stream));
+      peerConnection.onicecandidate = e => {
+        if (e.candidate) socket.emit('call_ice', { to: targetUser, candidate: e.candidate });
+      };
+      peerConnection.ontrack = e => {
+        remoteVideo.srcObject = e.streams[0];
+      };
+    }
+
+    function teardownCall() {
+      if (peerConnection) {
+        peerConnection.close();
+        peerConnection = null;
+      }
+      if (localStream) {
+        localStream.getTracks().forEach(t => t.stop());
+        localStream = null;
+      }
+      localVideo.srcObject = null;
+      remoteVideo.srcObject = null;
+      callModal.classList.remove('show');
+      callAcceptBtn.style.display = 'none';
+      callRejectBtn.style.display = 'none';
+      callEndBtn.style.display = 'none';
+      incomingOffer = null;
+      callPeer = '';
+    }
+
+    videoCallBtn.onclick = async () => {
+      if (!activeRoom || activeRoom.type !== 'dm') return;
+      try {
+        callPeer = activeRoom.id;
+        await createPeer(callPeer);
+        const offer = await peerConnection.createOffer();
+        await peerConnection.setLocalDescription(offer);
+        socket.emit('call_offer', { to: callPeer, offer });
+        callTitle.textContent = `Đang gọi ${callPeer}...`;
+        callModal.classList.add('show');
+        callEndBtn.style.display = 'inline-block';
+      } catch {
+        alert('Không thể truy cập camera/microphone.');
+        teardownCall();
+      }
+    };
+
+    callAcceptBtn.onclick = async () => {
+      if (!callPeer || !incomingOffer) return;
+      try {
+        await createPeer(callPeer);
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(incomingOffer));
+        const answer = await peerConnection.createAnswer();
+        await peerConnection.setLocalDescription(answer);
+        socket.emit('call_answer', { to: callPeer, answer });
+        callTitle.textContent = `Đang gọi với ${callPeer}`;
+        callAcceptBtn.style.display = 'none';
+        callRejectBtn.style.display = 'none';
+        callEndBtn.style.display = 'inline-block';
+      } catch {
+        alert('Không thể nhận cuộc gọi.');
+        socket.emit('call_reject', { to: callPeer });
+        teardownCall();
+      }
+    };
+
+    callRejectBtn.onclick = () => {
+      if (callPeer) socket.emit('call_reject', { to: callPeer });
+      teardownCall();
+    };
+    callEndBtn.onclick = () => {
+      if (callPeer) socket.emit('call_end', { to: callPeer });
+      teardownCall();
+    };
+    $('call-close').onclick = () => {
+      if (callPeer) socket.emit('call_end', { to: callPeer });
+      teardownCall();
+    };
+
+    caroBtn.onclick = () => {
+      if (!activeRoom || activeRoom.type !== 'dm') return;
+      socket.emit('caro_invite', { to: activeRoom.id });
+      alert(`Đã gửi lời mời chơi cờ caro tới ${activeRoom.id}`);
+    };
+
+    $('caro-leave').onclick = $('caro-close').onclick = () => {
+      if (caroGame) socket.emit('caro_leave', { gameId: caroGame.id });
+      caroGame = null;
+      caroModal.classList.remove('show');
+      caroBoard.innerHTML = '';
+    };
+
+    /* ═══════════════════════════════════════════════════════
+       FILE UPLOAD
+    ═══════════════════════════════════════════════════════ */
+    $('img-btn').onclick = () => $('file-input-img').click();
+    $('video-btn').onclick = () => $('file-input-video').click();
+    ['file-input-img', 'file-input-video'].forEach(id => {
+      $(id).onchange = e => {
+        Array.from(e.target.files).forEach(f => {
+          pendingFiles.push(f); const url = URL.createObjectURL(f);
+          const div = document.createElement('div'); div.className = 'preview-item';
+          div.innerHTML = f.type.startsWith('video/') ? `<video src="${url}"></video>` : `<img src="${url}"/>`;
+          const rm = document.createElement('button'); rm.className = 'preview-remove'; rm.textContent = '✕';
+          rm.onclick = () => { div.remove(); pendingFiles = pendingFiles.filter(x => x !== f); if (!pendingFiles.length) $('file-preview').classList.remove('show'); };
+          div.appendChild(rm); $('file-preview').appendChild(div);
+        });
+        $('file-preview').classList.add('show');
+      };
+    });
+    $('lightbox').onclick = () => $('lightbox').classList.remove('show');
+  </script>
+</body>
+
+</html>

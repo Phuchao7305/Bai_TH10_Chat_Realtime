@@ -1,0 +1,183 @@
+{
+  "groups": {
+    "1c5cee3a-c54e-4ca6-804e-a51c4ff47720": {
+      "id": "1c5cee3a-c54e-4ca6-804e-a51c4ff47720",
+      "name": "a2",
+      "creator": "lâm",
+      "members": [
+        "lâm",
+        "nhàn"
+      ],
+      "createdAt": "2026-05-08T03:55:33.369Z"
+    }
+  },
+  "messages": {
+    "dm__lâm__nhàn": [
+      {
+        "id": "68f4fbb9-5cef-4d25-b66b-605d30aa84d9",
+        "type": "dm",
+        "sender": "lâm",
+        "receiver": "nhàn",
+        "message": "helo",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T03:54:13.374Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-05-08T03:54:13.374Z",
+          "deliveredAt": "2026-05-08T03:54:13.377Z",
+          "seenAt": "2026-05-08T03:54:26.552Z"
+        }
+      },
+      {
+        "id": "8c12b88f-cd54-4a46-afb2-54670aa43e32",
+        "type": "dm",
+        "sender": "nhàn",
+        "receiver": "lâm",
+        "message": "",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T03:55:12.025Z",
+        "recalled": true,
+        "status": {
+          "sentAt": "2026-05-08T03:55:12.025Z",
+          "deliveredAt": "2026-05-08T03:55:12.028Z",
+          "seenAt": "2026-05-08T03:55:14.138Z"
+        },
+        "recalledAt": "2026-05-08T04:04:07.615Z"
+      },
+      {
+        "id": "8058d730-1955-4455-8e4d-fa59dcca404d",
+        "type": "dm",
+        "sender": "lâm",
+        "receiver": "nhàn",
+        "message": "helo",
+        "file": null,
+        "replyTo": {
+          "id": "8c12b88f-cd54-4a46-afb2-54670aa43e32",
+          "sender": "nhàn",
+          "text": "chào"
+        },
+        "time": "2026-05-08T03:55:20.606Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-05-08T03:55:20.606Z",
+          "deliveredAt": "2026-05-08T03:55:20.607Z",
+          "seenAt": "2026-05-08T03:55:20.611Z"
+        }
+      }
+    ],
+    "group__1c5cee3a-c54e-4ca6-804e-a51c4ff47720": [
+      {
+        "id": "f3a53302-8a83-4710-bc17-ba345671502c",
+        "type": "system",
+        "message": "lâm đã tạo nhóm \"a2\"",
+        "time": "2026-05-08T03:55:33.369Z"
+      },
+      {
+        "id": "815891b0-c37a-49d2-8e04-5753fbfe8004",
+        "type": "group",
+        "groupId": "1c5cee3a-c54e-4ca6-804e-a51c4ff47720",
+        "sender": "lâm",
+        "message": "helo",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T03:55:37.229Z",
+        "recalled": false
+      }
+    ],
+    "dm__Haotest__hảo": [
+      {
+        "id": "812d5f50-7563-4c36-995b-bc6d8ee3ceed",
+        "type": "dm",
+        "sender": "hảo",
+        "receiver": "Haotest",
+        "message": "hi",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T08:34:32.965Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-05-08T08:34:32.965Z",
+          "deliveredAt": "2026-05-08T08:34:32.968Z",
+          "seenAt": "2026-05-08T08:34:35.515Z"
+        }
+      },
+      {
+        "id": "bb8cbec0-89f7-4db7-b61a-25271f1311eb",
+        "type": "dm",
+        "sender": "Haotest",
+        "receiver": "hảo",
+        "message": "hi",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T08:34:37.693Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-05-08T08:34:37.693Z",
+          "deliveredAt": "2026-05-08T08:34:37.694Z",
+          "seenAt": "2026-05-08T08:34:37.699Z"
+        }
+      },
+      {
+        "id": "be1480a0-8c78-4f59-a272-dd90b0603da4",
+        "type": "dm",
+        "sender": "Haotest",
+        "receiver": "hảo",
+        "message": "",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T08:35:47.988Z",
+        "recalled": true,
+        "status": {
+          "sentAt": "2026-05-08T08:35:47.988Z",
+          "deliveredAt": null,
+          "seenAt": null
+        },
+        "recalledAt": "2026-05-08T08:36:27.436Z"
+      }
+    ],
+    "dm__haotest__hảo": [
+      {
+        "id": "84cb5984-0d06-4697-8834-91797cc403bf",
+        "type": "dm",
+        "sender": "hảo",
+        "receiver": "haotest",
+        "message": "hi",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T08:39:55.350Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-05-08T08:39:55.350Z",
+          "deliveredAt": "2026-05-08T08:39:55.352Z",
+          "seenAt": "2026-05-08T08:40:01.484Z"
+        }
+      },
+      {
+        "id": "e94c1310-1299-4e64-8569-8f76eb0bd594",
+        "type": "dm",
+        "sender": "hảo",
+        "receiver": "haotest",
+        "message": "call video",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-05-08T08:39:57.764Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-05-08T08:39:57.764Z",
+          "deliveredAt": "2026-05-08T08:39:57.767Z",
+          "seenAt": "2026-05-08T08:40:01.484Z"
+        }
+      },
+      {
+        "id": "d0c7efb6-6d46-4d3a-8d55-adecc7c2d7d9",
+        "type": "call_log",
+        "sender": "hảo",
+        "receiver": "haotest",
+        "message": "hảo đã kết thúc cuộc gọi video",
+        "time": "2026-05-08T08:40:35.604Z"
+      }
+    ]
+  }
+}

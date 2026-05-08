@@ -1,0 +1,18 @@
+{
+  "users": {
+    "hảo": {
+      "passwordHash": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "friends": [
+        "haotest"
+      ],
+      "createdAt": "2026-05-08T03:28:01.474Z"
+    },
+    "haotest": {
+      "passwordHash": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "friends": [
+        "hảo"
+      ],
+      "createdAt": "2026-05-08T08:00:00.000Z"
+    }
+  }
+}
