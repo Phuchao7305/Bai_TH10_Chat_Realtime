@@ -178,6 +178,41 @@
         "message": "hảo đã kết thúc cuộc gọi video",
         "time": "2026-05-08T08:40:35.604Z"
       }
+    ],
+    "dm__phuchao73__phuchao7305": [
+      {
+        "id": "5239c2fd-8e94-4ffb-91a5-1f974923a71a",
+        "type": "call_log",
+        "sender": "phuchao7305",
+        "receiver": "phuchao73",
+        "message": "Lê Trần Phúc Hảo đã kết thúc cuộc gọi video",
+        "time": "2026-12-10T05:39:22.670Z"
+      },
+      {
+        "id": "8fc4040f-8365-4322-9395-9fa1065fa2d9",
+        "type": "dm",
+        "sender": "phuchao7305",
+        "receiver": "phuchao73",
+        "message": "sadasd",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T05:39:27.423Z",
+        "recalled": false,
+        "status": {
+          "sentAt": "2026-12-10T05:39:27.423Z",
+          "deliveredAt": "2026-12-10T05:39:27.426Z",
+          "seenAt": "2026-12-10T05:39:27.443Z"
+        }
+      },
+      {
+        "id": "2acdf1bc-90a7-47c2-b35f-a0db5a844920",
+        "type": "call_log",
+        "sender": "phuchao73",
+        "receiver": "phuchao7305",
+        "message": "Phúc Hảo đã kết thúc cuộc gọi video",
+        "time": "2026-12-10T05:39:56.402Z"
+      }
     ]
-  }
+  },
+  "pins": {}
 }

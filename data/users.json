@@ -13,6 +13,89 @@
         "hảo"
       ],
       "createdAt": "2026-05-08T08:00:00.000Z"
+    },
+    "hao": {
+      "passwordHash": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "friends": [],
+      "createdAt": "2026-11-08T09:30:35.816Z"
+    },
+    "phuchao1": {
+      "email": "phuchao73@gmail.com",
+      "phone": "0357284540",
+      "passwordHash": "d5d55492d0a35bf55e8ea304bc8ecd6c26ae0d56cba3247d31bdb4edae5cb697",
+      "avatar": "",
+      "dob": "",
+      "job": "",
+      "location": "",
+      "bio": "",
+      "friends": [
+        "test1"
+      ],
+      "createdAt": "2026-12-10T04:43:37.774Z"
+    },
+    "test1": {
+      "email": "phuchao@gmail.com",
+      "phone": "0337377735",
+      "passwordHash": "07480fb9e85b9396af06f006cf1c95024af2531c65fb505cfbd0add1e2f31573",
+      "avatar": "",
+      "dob": "",
+      "job": "",
+      "location": "",
+      "bio": "",
+      "friends": [
+        "phuchao1"
+      ],
+      "createdAt": "2026-12-10T04:44:36.498Z"
+    },
+    "phuchao73": {
+      "displayName": "Phúc Hảo",
+      "email": "phuchao7305@gmail.com",
+      "phone": "0337771777",
+      "dob": "2005-03-07",
+      "passwordHash": "d04c7f48425c40b591fab2f55a14ae3c529fc494b5eb9477cb2e076e1b9e9bca",
+      "avatar": "",
+      "job": "",
+      "location": "",
+      "bio": "",
+      "friends": [
+        "phuchao7305"
+      ],
+      "friendMeta": {
+        "phuchao7305": {
+          "since": "2026-12-10T05:38:16.334Z"
+        }
+      },
+      "nicknames": {},
+      "privacy": {
+        "showOnline": true,
+        "showReadReceipts": true
+      },
+      "createdAt": "2026-12-10T05:32:20.232Z"
+    },
+    "phuchao7305": {
+      "displayName": "Lê Trần Phúc Hảo",
+      "email": "phuchao73205@gmail.com",
+      "phone": "0737373737",
+      "dob": "2005-03-07",
+      "passwordHash": "d04c7f48425c40b591fab2f55a14ae3c529fc494b5eb9477cb2e076e1b9e9bca",
+      "avatar": "",
+      "job": "",
+      "location": "",
+      "bio": "",
+      "friends": [
+        "phuchao73"
+      ],
+      "friendMeta": {
+        "phuchao73": {
+          "since": "2026-12-10T05:38:16.334Z"
+        }
+      },
+      "nicknames": {},
+      "privacy": {
+        "showOnline": true,
+        "showReadReceipts": true
+      },
+      "createdAt": "2026-12-10T05:37:56.893Z"
     }
   }
 }

@@ -1,0 +1,547 @@
+{
+  "usersData": {
+    "phuchao73": {
+      "username": "phuchao73",
+      "passwordHash": "d04c7f48425c40b591fab2f55a14ae3c529fc494b5eb9477cb2e076e1b9e9bca",
+      "email": "phuchao7305@gmail.com",
+      "phone": "0357284540",
+      "profile": {
+        "username": "phuchao73",
+        "displayName": "Phúc Hảo",
+        "phone": "0357284540",
+        "email": "phuchao7305@gmail.com",
+        "avatar": "",
+        "dob": "2005-03-07",
+        "job": "",
+        "location": "",
+        "bio": ""
+      },
+      "friends": [
+        "phuchao73205",
+        "phuchao733"
+      ],
+      "friendMeta": {
+        "phuchao73205": {
+          "since": "2026-12-10T06:28:38.239Z"
+        },
+        "phuchao733": {
+          "since": "2026-12-10T06:43:36.253Z"
+        }
+      },
+      "friendRequests": [],
+      "nicknames": {},
+      "privacy": {
+        "showOnline": true,
+        "showReadReceipts": true
+      },
+      "mutedRooms": []
+    },
+    "phuchao73205": {
+      "username": "phuchao73205",
+      "passwordHash": "d04c7f48425c40b591fab2f55a14ae3c529fc494b5eb9477cb2e076e1b9e9bca",
+      "email": "phuchao73205@gmail.com",
+      "phone": "0337377735",
+      "profile": {
+        "username": "phuchao73205",
+        "displayName": "Phúc Hảo",
+        "phone": "0337377735",
+        "email": "phuchao73205@gmail.com",
+        "avatar": "",
+        "dob": "2005-03-07",
+        "job": "",
+        "location": "",
+        "bio": ""
+      },
+      "friends": [
+        "phuchao73"
+      ],
+      "friendMeta": {
+        "phuchao73": {
+          "since": "2026-12-10T06:28:38.239Z"
+        }
+      },
+      "friendRequests": [],
+      "nicknames": {},
+      "privacy": {
+        "showOnline": true,
+        "showReadReceipts": true
+      }
+    },
+    "phuchao733": {
+      "username": "phuchao733",
+      "passwordHash": "d04c7f48425c40b591fab2f55a14ae3c529fc494b5eb9477cb2e076e1b9e9bca",
+      "email": "yeuthuongthao111@gmail.com",
+      "phone": "0123456677",
+      "profile": {
+        "username": "phuchao733",
+        "displayName": "Phúc Hảo",
+        "phone": "0123456677",
+        "email": "yeuthuongthao111@gmail.com",
+        "avatar": "",
+        "dob": "2005-03-07",
+        "job": "",
+        "location": "",
+        "bio": ""
+      },
+      "friends": [
+        "phuchao73"
+      ],
+      "friendMeta": {
+        "phuchao73": {
+          "since": "2026-12-10T06:43:36.253Z"
+        }
+      },
+      "friendRequests": [],
+      "nicknames": {},
+      "privacy": {
+        "showOnline": true,
+        "showReadReceipts": true
+      }
+    }
+  },
+  "groups": {
+    "grp_1796885041554_3939c5cd": {
+      "id": "grp_1796885041554_3939c5cd",
+      "name": "Nhóm 1",
+      "members": [
+        "phuchao73",
+        "phuchao73205",
+        "phuchao733"
+      ],
+      "createdBy": "phuchao73",
+      "createdAt": "2026-12-10T06:44:01.555Z"
+    }
+  },
+  "dmHistory": {
+    "dm__phuchao73__phuchao73205": [
+      {
+        "id": "call_1796884162301_d182c66c",
+        "type": "call_log",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "📞 Cuộc gọi thoại đã kết thúc • 13:29",
+        "time": "2026-12-10T06:29:22.302Z"
+      },
+      {
+        "id": "call_1796884177085_1f2939c3",
+        "type": "call_log",
+        "sender": "phuchao73205",
+        "receiver": "phuchao73",
+        "message": "📞 Cuộc gọi thoại (00:03) • 13:29",
+        "time": "2026-12-10T06:29:37.085Z"
+      },
+      {
+        "id": "call_1796884210170_dbfbbfd6",
+        "type": "call_log",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "📞 Cuộc gọi video (00:11) • 13:30",
+        "time": "2026-12-10T06:30:10.170Z"
+      },
+      {
+        "id": "msg_1796884221270_45b5af50",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "hihi",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:21.270Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:21.270Z",
+          "deliveredAt": "2026-12-10T06:30:21.270Z",
+          "seenAt": "2026-12-10T06:30:21.287Z"
+        }
+      },
+      {
+        "id": "msg_1796884222877_a1d9c353",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "sad",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:22.877Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:22.877Z",
+          "deliveredAt": "2026-12-10T06:30:22.877Z",
+          "seenAt": "2026-12-10T06:30:22.882Z"
+        }
+      },
+      {
+        "id": "msg_1796884223981_39b83e22",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "ád",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:23.981Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:23.981Z",
+          "deliveredAt": "2026-12-10T06:30:23.981Z",
+          "seenAt": "2026-12-10T06:30:23.987Z"
+        }
+      },
+      {
+        "id": "msg_1796884225942_35bf70e8",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "ádawg",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:25.942Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:25.942Z",
+          "deliveredAt": "2026-12-10T06:30:25.942Z",
+          "seenAt": "2026-12-10T06:30:25.947Z"
+        }
+      },
+      {
+        "id": "msg_1796884227381_353f2a89",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "ádwda",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:27.381Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:27.381Z",
+          "deliveredAt": "2026-12-10T06:30:27.381Z",
+          "seenAt": "2026-12-10T06:30:27.387Z"
+        }
+      },
+      {
+        "id": "msg_1796884228237_e7121182",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "dă",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:28.237Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:28.237Z",
+          "deliveredAt": "2026-12-10T06:30:28.237Z",
+          "seenAt": "2026-12-10T06:30:28.243Z"
+        }
+      },
+      {
+        "id": "msg_1796884229525_ca6e3289",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "sadw",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:29.525Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:29.525Z",
+          "deliveredAt": "2026-12-10T06:30:29.525Z",
+          "seenAt": "2026-12-10T06:30:29.530Z"
+        }
+      },
+      {
+        "id": "msg_1796884230632_136afbfc",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "dấ",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:30.632Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:30.632Z",
+          "deliveredAt": "2026-12-10T06:30:30.632Z",
+          "seenAt": "2026-12-10T06:30:30.639Z"
+        }
+      },
+      {
+        "id": "msg_1796884231501_d9e83ac6",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "sadwa",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:31.501Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:31.501Z",
+          "deliveredAt": "2026-12-10T06:30:31.501Z",
+          "seenAt": "2026-12-10T06:30:31.506Z"
+        }
+      },
+      {
+        "id": "msg_1796884232357_9bf2a459",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "sadw",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:32.357Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:32.357Z",
+          "deliveredAt": "2026-12-10T06:30:32.357Z",
+          "seenAt": "2026-12-10T06:30:32.363Z"
+        }
+      },
+      {
+        "id": "msg_1796884233212_536530ba",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "ádwa",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:33.212Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:33.212Z",
+          "deliveredAt": "2026-12-10T06:30:33.212Z",
+          "seenAt": "2026-12-10T06:30:33.219Z"
+        }
+      },
+      {
+        "id": "msg_1796884234685_3b822aad",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "sadwad",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:34.685Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:34.685Z",
+          "deliveredAt": "2026-12-10T06:30:34.685Z",
+          "seenAt": "2026-12-10T06:30:34.690Z"
+        }
+      },
+      {
+        "id": "msg_1796884236189_cfdf13ae",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "ădsad",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:36.189Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:36.189Z",
+          "deliveredAt": "2026-12-10T06:30:36.189Z",
+          "seenAt": "2026-12-10T06:30:36.193Z"
+        }
+      },
+      {
+        "id": "msg_1796884237205_e10c5539",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "đứa",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:37.205Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:37.205Z",
+          "deliveredAt": "2026-12-10T06:30:37.205Z",
+          "seenAt": "2026-12-10T06:30:37.213Z"
+        }
+      },
+      {
+        "id": "msg_1796884238466_1cf9e102",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "đúawad",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:38.466Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:38.466Z",
+          "deliveredAt": "2026-12-10T06:30:38.466Z",
+          "seenAt": "2026-12-10T06:30:38.472Z"
+        }
+      },
+      {
+        "id": "msg_1796884239684_72520c8d",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "sadashdiuwad",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:39.684Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:39.684Z",
+          "deliveredAt": "2026-12-10T06:30:39.684Z",
+          "seenAt": "2026-12-10T06:30:39.689Z"
+        }
+      },
+      {
+        "id": "msg_1796884241013_f47daa84",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "dfbhawdhiawd",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T06:30:41.013Z",
+        "status": {
+          "sentAt": "2026-12-10T06:30:41.013Z",
+          "deliveredAt": "2026-12-10T06:30:41.013Z",
+          "seenAt": "2026-12-10T06:30:41.018Z"
+        }
+      },
+      {
+        "id": "msg_1796886527149_dbffaac6",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "",
+        "file": {
+          "url": "/uploads/1796886527127-167efc0a9e.docx",
+          "originalName": "CHÆ¯Æ NG 3_KE_Hoach_Thuc_Hien 2.docx",
+          "size": 1674876,
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "type": "file"
+        },
+        "replyTo": null,
+        "time": "2026-12-10T07:08:47.149Z",
+        "status": {
+          "sentAt": "2026-12-10T07:08:47.149Z",
+          "deliveredAt": "2026-12-10T07:08:47.149Z",
+          "seenAt": "2026-12-10T07:08:47.241Z"
+        }
+      },
+      {
+        "id": "msg_1796886561238_86653a21",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "chương",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T07:09:21.238Z",
+        "status": {
+          "sentAt": "2026-12-10T07:09:21.238Z",
+          "deliveredAt": "2026-12-10T07:09:21.238Z",
+          "seenAt": "2026-12-10T07:09:21.244Z"
+        }
+      },
+      {
+        "id": "msg_1796888203766_523c0b7e",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "",
+        "file": {
+          "url": "/uploads/1796888203756-f5e09cb8a7.png",
+          "originalName": "XDHTTT.drawio.png",
+          "size": 202357,
+          "mime": "image/png",
+          "type": "image"
+        },
+        "replyTo": null,
+        "time": "2026-12-10T07:36:43.766Z",
+        "status": {
+          "sentAt": "2026-12-10T07:36:43.766Z",
+          "deliveredAt": null,
+          "seenAt": null
+        }
+      },
+      {
+        "id": "msg_1796901476625_3a396263",
+        "type": "dm",
+        "sender": "phuchao73",
+        "receiver": "phuchao73205",
+        "message": "@AI ảnh kia là ảnh gì",
+        "file": null,
+        "replyTo": null,
+        "time": "2026-12-10T11:17:56.625Z",
+        "status": {
+          "sentAt": "2026-12-10T11:17:56.625Z",
+          "deliveredAt": null,
+          "seenAt": null
+        }
+      }
+    ],
+    "dm__phuchao73__phuchao733": [
+      {
+        "id": "call_1796888012061_1f6bd232",
+        "type": "call_log",
+        "sender": "phuchao733",
+        "receiver": "phuchao73",
+        "message": "📞 Cuộc gọi video (00:11) • 14:33",
+        "time": "2026-12-10T07:33:32.061Z"
+      },
+      {
+        "id": "call_1796896867551_eb9876f6",
+        "type": "call_log",
+        "sender": "phuchao73",
+        "receiver": "phuchao733",
+        "message": "📞 Cuộc gọi video (00:06) • 17:01",
+        "time": "2026-12-10T10:01:07.551Z"
+      },
+      {
+        "id": "call_1796896939155_7e14b005",
+        "type": "call_log",
+        "sender": "phuchao733",
+        "receiver": "phuchao73",
+        "message": "📞 Cuộc gọi thoại đã kết thúc • 17:02",
+        "time": "2026-12-10T10:02:19.155Z"
+      },
+      {
+        "id": "call_1796896982022_680fceae",
+        "type": "call_log",
+        "sender": "phuchao733",
+        "receiver": "phuchao73",
+        "message": "📞 Cuộc gọi thoại (00:15) • 17:03",
+        "time": "2026-12-10T10:03:02.022Z"
+      },
+      {
+        "id": "call_1796897319277_05e99ef3",
+        "type": "call_log",
+        "sender": "phuchao73",
+        "receiver": "phuchao733",
+        "message": "📞 Cuộc gọi video (00:08) • 17:08",
+        "time": "2026-12-10T10:08:39.278Z"
+      }
+    ]
+  },
+  "groupHistory": {
+    "grp_1796885041554_3939c5cd": [
+      {
+        "id": "sys_1796885041556_821a7727",
+        "type": "system",
+        "groupId": "grp_1796885041554_3939c5cd",
+        "message": "Phúc Hảo đã tạo nhóm \"Nhóm 1\"",
+        "time": "2026-12-10T06:44:01.556Z"
+      },
+      {
+        "id": "gcall_1796887992351_3194ef4b",
+        "type": "call_log",
+        "groupId": "grp_1796885041554_3939c5cd",
+        "sender": "phuchao73",
+        "message": "📞 Cuộc gọi video (00:26) • 14:33",
+        "time": "2026-12-10T07:33:12.351Z"
+      },
+      {
+        "id": "gcall_1796887992352_7b8899f5",
+        "type": "call_log",
+        "groupId": "grp_1796885041554_3939c5cd",
+        "sender": "phuchao73",
+        "message": "📞 Cuộc gọi video (00:26) • 14:33",
+        "time": "2026-12-10T07:33:12.352Z"
+      }
+    ]
+  },
+  "pinnedMessages": {
+    "dm__phuchao73__phuchao73205": {
+      "id": "msg_1796886527149_dbffaac6",
+      "sender": "Phúc Hảo",
+      "text": "[CHÆ¯Æ NG 3_KE_Hoach_Thuc_Hien 2.docx]",
+      "pinnedBy": "Phúc Hảo"
+    }
+  }
+}
